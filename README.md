@@ -16,6 +16,12 @@ references/
     exports/                Final PNG/JPG exports, ready to post
 ```
 
+## Campaigns
+
+| Campaign | Folder | Status |
+|---|---|---|
+| Christmas 2026 & New Year 2027 (8 posters) | [2026/12-christmas-newyear](2026/12-christmas-newyear) | Draft v1 - awaiting approval |
+
 ## Naming convention
 
 `YYYY-MM-<campaign>-<format>-v<n>.png` - e.g. `2026-12-merry-christmas-square-v1.png`
