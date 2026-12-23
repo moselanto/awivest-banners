@@ -1,6 +1,6 @@
 # Christmas 2026 & New Year 2027 Campaign
 
-> **Current version: v3 SIMPLE (23 Dec 2026)** in `exports/v3-simple/` - redone per Dr. Agnes's feedback: white backgrounds with AWI colours, minimal wording (logo, greeting, one short wish, contacts), no pills/motto/hashtags. Christmas designs are Christmas-only. Source: `source/build_simple.py`.
+> **Current version: v3 SIMPLE (23 Dec 2026)** in `exports/v3-simple/` - redone per Dr. Agnes's feedback: white backgrounds with AWI colours, minimal wording (logo, greeting, one short wish), no pills/motto/hashtags. Footer band (refined 23 Dec): Instagram @africawomeninvestor, Facebook @africanwomeninvestors, Twitter/X @Awivest1, www.awivest.com, info@awivest.com - phone number removed. Christmas designs are Christmas-only. Source: `source/build_simple.py`.
 >
 > | # | Design | File |
 > |---|---|---|
