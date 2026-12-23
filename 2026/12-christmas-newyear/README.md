@@ -13,6 +13,11 @@
 > | 7 | New Year - Clock | `2027-01-new-year-simple-03-clock` |
 > | 8 | New Year - Sparkle | `2027-01-new-year-simple-04-sparkle` |
 >
+> **Platform sizes** (in `exports/v3-simple/platforms/`, built by `source/build_formats.py`):
+> - WhatsApp Status: `*-whatsapp-status-1080x1920.jpg`
+> - Instagram (portrait feed): `*-instagram-1080x1350.jpg`
+> - Facebook (landscape post): `*-facebook-1200x630.jpg`
+>
 > The v2 photo designs below are kept for reference.
 
 Eight square posters (4 Christmas, 4 New Year) in the AWIVEST house style, replacing last year's PosterMyWall templates (see `references/2025-christmas-newyear/`).
