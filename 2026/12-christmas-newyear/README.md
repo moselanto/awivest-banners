@@ -1,5 +1,20 @@
 # Christmas 2026 & New Year 2027 Campaign
 
+> **Current version: v3 SIMPLE (23 Dec 2026)** in `exports/v3-simple/` - redone per Dr. Agnes's feedback: white backgrounds with AWI colours, minimal wording (logo, greeting, one short wish, contacts), no pills/motto/hashtags. Christmas designs are Christmas-only. Source: `source/build_simple.py`.
+>
+> | # | Design | File |
+> |---|---|---|
+> | 1 | Christmas - Bells | `2026-12-christmas-simple-01-bells` |
+> | 2 | Christmas - Flat lay | `2026-12-christmas-simple-02-flatlay` |
+> | 3 | Christmas - Hanging ornaments | `2026-12-christmas-simple-03-ornaments` |
+> | 4 | Christmas - Minimal | `2026-12-christmas-simple-04-minimal` |
+> | 5 | New Year - Black & Gold | `2027-01-new-year-simple-01-black-gold` |
+> | 6 | New Year - Cheers | `2027-01-new-year-simple-02-cheers` |
+> | 7 | New Year - Clock | `2027-01-new-year-simple-03-clock` |
+> | 8 | New Year - Sparkle | `2027-01-new-year-simple-04-sparkle` |
+>
+> The v2 photo designs below are kept for reference.
+
 Eight square posters (4 Christmas, 4 New Year) in the AWIVEST house style, replacing last year's PosterMyWall templates (see `references/2025-christmas-newyear/`).
 
 | # | Occasion | Concept | Key line | Social (1080px) | High-res (2160px) |

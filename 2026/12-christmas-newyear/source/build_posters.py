@@ -25,6 +25,8 @@ def font(kind, size):
     key=(kind, round(size*S))
     if key in _fc: return _fc[key]
     px=round(size*S)
+    if kind=='gv':
+        f=ImageFont.truetype(os.path.join(FONTS,'GreatVibes-Regular.ttf'),px); _fc[key]=f; return f
     if kind.startswith('pf-i'):
         f=ImageFont.truetype(os.path.join(FONTS,'PlayfairDisplay-Italic[wght].ttf'),px)
         f.set_variation_by_name({'pf-i':'Italic','pf-i-sb':'SemiBold Italic','pf-i-b':'Bold Italic'}[kind])
