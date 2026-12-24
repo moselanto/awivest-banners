@@ -1,7 +1,8 @@
 
-"""Dr. Agnes Odinga - Merry Christmas & Happy New Year 2027 digital cards (4 designs).
+"""Dr. Agnes Odinga - Merry Christmas & Happy New Year 2027 digital cards.
+4 designs x 2 sizes: square 1080x1080 and WhatsApp Status 1080x1920.
+Very simple: greeting, one short wish, signed "Dr. Agnes Odinga" (no logo).
 Run: python build_cards.py  -> ../exports/
-Photo: source/agnes.jpg (original) and source/agnes_cut.png (background removed).
 """
 import os, sys, math
 from PIL import Image, ImageDraw, ImageFilter
@@ -10,9 +11,14 @@ sys.path.insert(0, os.path.join(HERE,'..','..','12-christmas-newyear','source'))
 import build_posters as bp
 from build_posters import MAGENTA,PLUM,LIME,CHAR,WHITE,S
 OUT=os.path.join(HERE,'..','exports')
-GOLD=(214,178,90); GOLDL=(240,215,150); AUB=(42,15,36)
-MSG='Wishing you and your loved ones a joyful Christmas and a prosperous New Year filled with peace, love and new opportunities.'
-NAME='Dr. Agnes Odinga'; ROLE='Founder & Chairlady, African Women Investors'
+GOLD=(214,178,90); GOLDL=(240,215,150); AUB=(42,15,36); BLACK=(0,0,0)
+NAME='Dr. Agnes Odinga'; WISH='Wishing you joy, peace and love this season.'
+
+def T(t,f,sz,c,mt=0,lh=1.0,tr=0,v=False):
+    d=dict(t='text',text=t,font=f,size=sz,color=c,mt=mt,lh=lh,tr=tr)
+    if v: d['vcenter']=True
+    return d
+DIV=lambda c,mt=20: dict(t='divider',color=c,mt=mt)
 
 def cover(path,w,h):
     im=Image.open(path).convert('RGB'); s=max(w*S/im.width,h*S/im.height)
@@ -20,82 +26,103 @@ def cover(path,w,h):
     l=(im.width-w*S)//2; t=(im.height-h*S)//2
     return im.crop((l,t,l+w*S,t+h*S)).convert('RGBA')
 
-def place_cut(base, cut, crop_bottom, height, cx, bottom, shadow=True, glow=None):
-    c=cut.crop((0,0,cut.width,crop_bottom)); bb=c.getbbox(); c=c.crop(bb)
+def place_cut(base,crop_bottom,height,cx,bottom,glow=None):
+    cut=Image.open(os.path.join(HERE,'agnes_cut.png')).convert('RGBA')
+    c=cut.crop((0,0,cut.width,crop_bottom)); c=c.crop(c.getbbox())
     s=height*S/c.height; c=c.resize((round(c.width*s),round(c.height*s)),Image.LANCZOS)
     x=round(cx*S-c.width/2); y=round(bottom*S-c.height)
     if glow:
-        g=Image.new('RGBA',base.size,(0,0,0,0)); a=Image.new('L',base.size,0); a.paste(c.getchannel('A'),(x,y))
-        a=a.filter(ImageFilter.GaussianBlur(40*S)).point(lambda v:int(v*glow[3]/255))
+        a=Image.new('L',base.size,0); a.paste(c.getchannel('A'),(x,y))
+        a=a.filter(ImageFilter.GaussianBlur(45*S)).point(lambda v:int(v*glow[3]/255))
         base.alpha_composite(Image.merge('RGBA',[Image.new('L',base.size,glow[i]) for i in range(3)]+[a]))
-    if shadow:
-        a=Image.new('L',base.size,0); a.paste(c.getchannel('A'),(x+round(10*S),y+round(8*S)))
-        a=a.filter(ImageFilter.GaussianBlur(14*S)).point(lambda v:int(v*0.35))
-        base.alpha_composite(Image.merge('RGBA',[Image.new('L',base.size,0)]*3+[a]))
+    a=Image.new('L',base.size,0); a.paste(c.getchannel('A'),(x+round(10*S),y+round(8*S)))
+    a=a.filter(ImageFilter.GaussianBlur(14*S)).point(lambda v:int(v*0.33))
+    base.alpha_composite(Image.merge('RGBA',[Image.new('L',base.size,0)]*3+[a]))
     base.alpha_composite(c,(x,y))
 
-def fade_white(base, x0, x1):
-    g=Image.new('RGBA',base.size,(0,0,0,0)); d=ImageDraw.Draw(g)
-    for x in range(int(x0*S), base.size[0]):
-        if x< x1*S: a=int(255*(1-((x-x0*S)/((x1-x0)*S)))**1.3)
-        else: a=0
-        d.line([(x,0),(x,base.size[1])],fill=(255,255,255,a))
-    d.rectangle([0,0,int(x0*S),base.size[1]],fill=(255,255,255,255)); base.alpha_composite(g)
+def grad(base,direction,a0,extent,color):
+    g=Image.new('RGBA',base.size,(0,0,0,0)); d=ImageDraw.Draw(g); n=int(extent*S)
+    for i in range(n):
+        a=int(a0*(1-i/n)**1.5)
+        if direction=='left': d.line([(i,0),(i,base.size[1])],fill=color+(a,))
+        else: d.line([(0,i),(base.size[0],i)],fill=color+(a,))
+    base.alpha_composite(g)
 
-def E(t,c,mt=0): return dict(t='eyebrow',text=t,font='pop-sb',size=19,tr=4,color=c,mt=mt)
-def T(t,f,sz,c,mt=0,lh=1.0,tr=0): return dict(t='text',text=t,font=f,size=sz,color=c,mt=mt,lh=lh,tr=tr)
-def LOGO(dark,h=78): return dict(t='logo',file='awi-logo-white-text.png' if dark else 'awi-logo-black-text.png',h=h,vcenter=True)
-def SIGN(nc,rc,mt=30): return [T(NAME,'pop-b',30,nc,mt=mt), T(ROLE,'pop',19,rc,mt=4,lh=1.3), T('www.awivest.com','pop-sb',18,rc,mt=14)]
+def frame(base,w,h,color,alpha):
+    o=Image.new('RGBA',base.size,(0,0,0,0)); ImageDraw.Draw(o).rounded_rectangle([26*S,26*S,(w-26)*S,(h-26)*S],radius=20*S,outline=color+(alpha,),width=round(1.6*S))
+    base.alpha_composite(o)
 
-WISH='Wishing you joy, peace and love this season.'
-def NM(c,mt=44): return T(NAME,'pf-i-b',40,c,mt=mt)
-def V(el): el=dict(el); el['vcenter']=True; return el
-
-CARDS={
- 'agnes-card-01-classic-white-square-1080': dict(w=1080,h=1080,bg='card_white.png',dark=False,
-    photo=dict(mode='cut',crop=760,height=1000,cx=835,bottom=1080), box=(70,60,500,1020),
-    items=[V(T('Merry\nChristmas','gv',150,MAGENTA,lh=0.78)), T('& HAPPY NEW YEAR 2027','pop-sb',24,LIME,mt=20,tr=3),
-           dict(t='divider',color=PLUM,mt=20), T(WISH,'pop-m',25,CHAR,mt=16,lh=1.45), NM(PLUM)]),
- 'agnes-card-02-plum-elegance-portrait-1080x1350': dict(w=1080,h=1350,bg='card_plum.png',dark=True,overlay=('left',245,640,AUB),
-    photo=dict(mode='cut',crop=1280,height=1290,cx=790,bottom=1350,glow=(255,215,150,90)), box=(64,60,560,1290),
-    items=[V(T('Merry','pf-i',104,LIME)), T('Christmas','pf-b',96,WHITE,mt=-8),
-           T('& HAPPY NEW YEAR 2027','pop-sb',24,GOLDL,mt=22,tr=3), dict(t='divider',color=GOLD,mt=20),
-           T(WISH,'pop-m',26,WHITE,mt=16,lh=1.45), NM(GOLDL)]),
- 'agnes-card-03-black-gold-portrait-1080x1350': dict(w=1080,h=1350,bg='card_black.png',dark=True,overlay=('left',235,620,(0,0,0)),
-    photo=dict(mode='cut',crop=1280,height=1290,cx=790,bottom=1350,glow=(255,205,120,80)), box=(64,60,560,1290),
-    items=[V(T('Merry\nChristmas','gv',160,GOLDL,lh=0.78)), T('& HAPPY NEW YEAR 2027','pop-sb',24,WHITE,mt=20,tr=3),
-           dict(t='divider',color=GOLD,mt=20), T(WISH,'pop-m',26,(240,232,215),mt=16,lh=1.45), NM(GOLDL)]),
- 'agnes-card-04-signature-photo-square-1080': dict(w=1080,h=1080,bg=None,dark=False,
-    photo=dict(mode='photo',crop=(110,0,870,1060)), box=(70,60,480,1020),
-    items=[V(T('Merry','pf-i',96,MAGENTA)), T('Christmas','pf-b',88,PLUM,mt=-8),
-           T('& HAPPY NEW YEAR 2027','pop-sb',22,LIME,mt=20,tr=3), dict(t='divider',color=MAGENTA,mt=20),
-           T(WISH,'pop-m',25,CHAR,mt=16,lh=1.45), NM(PLUM)]),
+# ---- per-design styling ----
+STY={
+ '01-classic-white': dict(bg='card_white', dark=False, ov=(252,250,247), frame=(PLUM,110), glow=None,
+     head=lambda s:[T('Merry\nChristmas' if s=='sq' else 'Merry Christmas','gv',150 if s=='sq' else 150,MAGENTA,lh=0.78,v=True)],
+     sub=LIME, div=PLUM, wish=CHAR, name=PLUM),
+ '02-plum-elegance': dict(bg='card_plum', dark=True, ov=AUB, frame=(GOLD,170), glow=(255,215,150,90),
+     head=lambda s:[T('Merry','pf-i',104,LIME,v=True), T('Christmas','pf-b',100,WHITE,mt=-8)],
+     sub=GOLDL, div=GOLD, wish=WHITE, name=GOLDL),
+ '03-black-gold': dict(bg='card_black', dark=True, ov=BLACK, frame=(GOLD,170), glow=(255,205,120,80),
+     head=lambda s:[T('Merry\nChristmas' if s=='sq' else 'Merry Christmas','gv',160 if s=='sq' else 150,GOLDL,lh=0.78,v=True)],
+     sub=WHITE, div=GOLD, wish=(240,232,215), name=GOLDL),
+ '04-signature-photo': dict(bg=None, dark=False, ov=(255,255,255), frame=(PLUM,110), glow=None,
+     head=lambda s:[T('Merry','pf-i',100,MAGENTA,v=True), T('Christmas','pf-b',92,PLUM,mt=-8)],
+     sub=LIME, div=MAGENTA, wish=CHAR, name=PLUM),
 }
+def items(st,s):
+    m=1.0 if s=='sq' else 1.22
+    return st['head'](s)+[T('& HAPPY NEW YEAR 2027','pop-sb',24*m,st['sub'],mt=26*m,tr=3*m), DIV(st['div'],mt=20*m),
+            T(WISH,'pop-m',26*m,st['wish'],mt=16*m,lh=1.45), T(NAME,'pf-i-b',42*m,st['name'],mt=44*m)]
 
-def build(name,c):
-    w,h=c['w'],c['h']
-    if c['bg']: base=cover(os.path.join(HERE,c['bg']),w,h)
-    else: base=Image.new('RGBA',(w*S,h*S),(255,255,255,255))
-    ov=c.get('overlay')
-    if ov: bp.grad_left(base,ov[1],ov[2],color=ov[3])
-    p=c['photo']
-    if p['mode']=='cut':
-        cut=Image.open(os.path.join(HERE,'agnes_cut.png')).convert('RGBA')
-        if not c['dark']:  # soft blush halo behind portrait on light card
-            pass
-        place_cut(base,cut,p['crop'],p['height'],p['cx'],p['bottom'],glow=p.get('glow'))
+def square(key,st):
+    w=h=1080
+    if st['bg']:
+        bg=os.path.join(HERE,st['bg']+('.png' if st['bg']=='card_white' else '_sq.png'))
+        base=cover(bg,w,h)
+        if st['dark']: grad(base,'left',245,640,st['ov'])
+        place_cut(base,760,1000,835,1080,st['glow'])
     else:
-        ph=Image.open(os.path.join(HERE,'agnes.jpg')).convert('RGBA').crop(p['crop'])
+        base=Image.new('RGBA',(w*S,h*S),(255,255,255,255))
+        ph=Image.open(os.path.join(HERE,'agnes.jpg')).convert('RGBA').crop((110,0,870,1060))
         s=h*S/ph.height; ph=ph.resize((round(ph.width*s),round(ph.height*s)),Image.LANCZOS)
-        x=w*S-ph.width; base.alpha_composite(ph,(x,0)); fade_white(base,x/S-5,x/S+230)
+        x=w*S-ph.width; base.alpha_composite(ph,(x,0))
+        g=Image.new('RGBA',base.size,(0,0,0,0)); d=ImageDraw.Draw(g)
+        for i in range(int(230*S)): d.line([(x+i,0),(x+i,base.size[1])],fill=(255,255,255,int(255*(1-i/(230*S))**1.3)))
+        base.alpha_composite(g)
+    frame(base,w,h,*st['frame'])
+    return base,(72,60,480 if not st['bg'] else 500,1020),'left'
+
+def story(key,st):
+    w,h=1080,1920
+    if st['bg']:
+        base=cover(os.path.join(HERE,st['bg']+'_story.png'),w,h)
+        grad(base,'top',250 if st['dark'] else 240,900,st['ov'])
+        place_cut(base,1280,1190,540,1920,st['glow'])
+        box=(90,120,990,720)
+    else:
+        base=Image.new('RGBA',(w*S,h*S),(255,255,255,255))
+        ph=Image.open(os.path.join(HERE,'agnes.jpg')).convert('RGBA')
+        pw=930; s=pw*S/ph.width; ph=ph.resize((round(ph.width*s),round(ph.height*s)),Image.LANCZOS)
+        x=round((w*S-ph.width)/2); y=round((h-70)*S-ph.height)
+        m=Image.new('L',ph.size,0); ImageDraw.Draw(m).rounded_rectangle([0,0,ph.width,ph.height],radius=28*S,fill=255)
+        sh=Image.new('L',base.size,0); sh.paste(m,(x+round(8*S),y+round(10*S))); sh=sh.filter(ImageFilter.GaussianBlur(16*S)).point(lambda v:int(v*0.25))
+        base.alpha_composite(Image.merge('RGBA',[Image.new('L',base.size,0)]*3+[sh]))
+        base.paste(ph,(x,y),m)
+        ImageDraw.Draw(base).rounded_rectangle([x,y,x+ph.width,y+ph.height],radius=28*S,outline=GOLD,width=round(2*S))
+        box=(90,90,990,y/S-30)
+    frame(base,w,h,*st['frame'])
+    return base,box,'center'
+
+def build(key,st,kind):
+    base,box,align=(square if kind=='square' else story)(key,st)
     txt=Image.new('RGBA',base.size,(0,0,0,0))
-    k,y=bp.stack(base,txt,c['items'],c['box'],'left',c['dark'])
-    if c['dark']: bp.shadowed(base,txt,160,6)
+    k,y=bp.stack(base,txt,items(st,'sq' if kind=='square' else 'st'),box,align,st['dark'])
+    if st['dark']: bp.shadowed(base,txt,170,6)
     else: base.alpha_composite(txt)
+    w,h=base.size[0]//S,base.size[1]//S
+    name=f"agnes-card-{key}-{'square-1080x1080' if kind=='square' else 'whatsapp-status-1080x1920'}"
     os.makedirs(OUT,exist_ok=True); rgb=base.convert('RGB')
     rgb.resize((w,h),Image.LANCZOS).save(os.path.join(OUT,name+'.jpg'),quality=94)
-    rgb.save(os.path.join(OUT,name+'@2x.png'),optimize=True)
-    return k,y
+    return name,k
 
 if __name__=='__main__':
-    for n,c in CARDS.items(): print(n,'scale %.2f end %.0f'%build(n,c))
+    for key,st in STY.items():
+        for kind in ('square','story'): print(*build(key,st,kind))
