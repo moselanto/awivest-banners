@@ -47,27 +47,29 @@ def T(t,f,sz,c,mt=0,lh=1.0,tr=0): return dict(t='text',text=t,font=f,size=sz,col
 def LOGO(dark,h=78): return dict(t='logo',file='awi-logo-white-text.png' if dark else 'awi-logo-black-text.png',h=h,vcenter=True)
 def SIGN(nc,rc,mt=30): return [T(NAME,'pop-b',30,nc,mt=mt), T(ROLE,'pop',19,rc,mt=4,lh=1.3), T('www.awivest.com','pop-sb',18,rc,mt=14)]
 
+WISH='Wishing you joy, peace and love this season.'
+def NM(c,mt=44): return T(NAME,'pf-i-b',40,c,mt=mt)
+def V(el): el=dict(el); el['vcenter']=True; return el
+
 CARDS={
  'agnes-card-01-classic-white-square-1080': dict(w=1080,h=1080,bg='card_white.png',dark=False,
-    photo=dict(mode='cut',crop=760,height=1000,cx=835,bottom=1080), box=(64,70,500,1015),
-    items=[LOGO(False), E("SEASON'S GREETINGS",PLUM,mt=50), T('Merry\nChristmas','gv',140,MAGENTA,mt=8,lh=0.78),
-           T('& HAPPY NEW YEAR 2027','pop-sb',25,LIME,mt=18,tr=3), dict(t='divider',color=PLUM,mt=18),
-           T(MSG,'pop-m',23,CHAR,mt=14,lh=1.45)]+SIGN(PLUM,CHAR)),
+    photo=dict(mode='cut',crop=760,height=1000,cx=835,bottom=1080), box=(70,60,500,1020),
+    items=[V(T('Merry\nChristmas','gv',150,MAGENTA,lh=0.78)), T('& HAPPY NEW YEAR 2027','pop-sb',24,LIME,mt=20,tr=3),
+           dict(t='divider',color=PLUM,mt=20), T(WISH,'pop-m',25,CHAR,mt=16,lh=1.45), NM(PLUM)]),
  'agnes-card-02-plum-elegance-portrait-1080x1350': dict(w=1080,h=1350,bg='card_plum.png',dark=True,overlay=('left',245,640,AUB),
-    photo=dict(mode='cut',crop=1280,height=1290,cx=790,bottom=1350,glow=(255,215,150,90)), box=(60,80,560,1290),
-    items=[LOGO(True), E("SEASON'S GREETINGS",LIME,mt=56), T('Merry','pf-i',96,LIME,mt=14), T('Christmas','pf-b',92,WHITE,mt=-8),
-           T('& HAPPY NEW YEAR 2027','pop-sb',24,GOLDL,mt=20,tr=3), dict(t='divider',color=GOLD,mt=18),
-           T(MSG,'pop-m',24,WHITE,mt=14,lh=1.45)]+SIGN(WHITE,(235,220,235))),
+    photo=dict(mode='cut',crop=1280,height=1290,cx=790,bottom=1350,glow=(255,215,150,90)), box=(64,60,560,1290),
+    items=[V(T('Merry','pf-i',104,LIME)), T('Christmas','pf-b',96,WHITE,mt=-8),
+           T('& HAPPY NEW YEAR 2027','pop-sb',24,GOLDL,mt=22,tr=3), dict(t='divider',color=GOLD,mt=20),
+           T(WISH,'pop-m',26,WHITE,mt=16,lh=1.45), NM(GOLDL)]),
  'agnes-card-03-black-gold-portrait-1080x1350': dict(w=1080,h=1350,bg='card_black.png',dark=True,overlay=('left',235,620,(0,0,0)),
-    photo=dict(mode='cut',crop=1280,height=1290,cx=790,bottom=1350,glow=(255,205,120,80)), box=(60,80,560,1290),
-    items=[LOGO(True), E("SEASON'S GREETINGS",GOLD,mt=56), T('Merry\nChristmas','gv',150,GOLDL,mt=8,lh=0.78),
-           T('& HAPPY NEW YEAR 2027','pop-sb',24,WHITE,mt=18,tr=3), dict(t='divider',color=GOLD,mt=18),
-           T(MSG,'pop-m',24,(240,232,215),mt=14,lh=1.45)]+SIGN(GOLDL,(230,220,200))),
+    photo=dict(mode='cut',crop=1280,height=1290,cx=790,bottom=1350,glow=(255,205,120,80)), box=(64,60,560,1290),
+    items=[V(T('Merry\nChristmas','gv',160,GOLDL,lh=0.78)), T('& HAPPY NEW YEAR 2027','pop-sb',24,WHITE,mt=20,tr=3),
+           dict(t='divider',color=GOLD,mt=20), T(WISH,'pop-m',26,(240,232,215),mt=16,lh=1.45), NM(GOLDL)]),
  'agnes-card-04-signature-photo-square-1080': dict(w=1080,h=1080,bg=None,dark=False,
-    photo=dict(mode='photo',crop=(110,0,870,1060)), box=(64,70,490,1015),
-    items=[LOGO(False), E("SEASON'S GREETINGS",PLUM,mt=50), T('Merry','pf-i',92,MAGENTA,mt=14), T('Christmas','pf-b',88,PLUM,mt=-8),
-           T('& HAPPY NEW YEAR 2027','pop-sb',24,LIME,mt=18,tr=3), dict(t='divider',color=MAGENTA,mt=18),
-           T(MSG,'pop-m',23,CHAR,mt=14,lh=1.45)]+SIGN(PLUM,CHAR)),
+    photo=dict(mode='photo',crop=(110,0,870,1060)), box=(70,60,480,1020),
+    items=[V(T('Merry','pf-i',96,MAGENTA)), T('Christmas','pf-b',88,PLUM,mt=-8),
+           T('& HAPPY NEW YEAR 2027','pop-sb',22,LIME,mt=20,tr=3), dict(t='divider',color=MAGENTA,mt=20),
+           T(WISH,'pop-m',25,CHAR,mt=16,lh=1.45), NM(PLUM)]),
 }
 
 def build(name,c):

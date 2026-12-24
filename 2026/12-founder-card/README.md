@@ -1,6 +1,6 @@
 # Dr. Agnes Odinga - Christmas & New Year 2027 Digital Cards
 
-Requested by Dr. Agnes on 24 Dec 2026 using her photo (half- and full-length versions). Simple, clean, AWI colours; follows last year's card (`source/ref-2025-card.webp`).
+Requested by Dr. Agnes on 24 Dec 2026 using her photo (half- and full-length versions). **v2 (24 Dec): simplified per request - no AWI logo, minimal wording, signed only "Dr. Agnes Odinga".** Simple, clean, AWI colours; follows last year's card (`source/ref-2025-card.webp`).
 
 | # | Design | Size | File |
 |---|---|---|---|
