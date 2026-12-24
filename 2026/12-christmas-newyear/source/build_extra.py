@@ -1,5 +1,5 @@
 """AWIVEST Christmas - Hanging Ornaments (simple-03): extra platform sizes.
-LinkedIn 1200x1200 | X (Twitter) 1600x900.  Run: python build_extra.py"""
+LinkedIn 1200x1200 | Facebook/Instagram square 1080x1080 | X (Twitter) 1600x900.  Run: python build_extra.py"""
 import os, sys, math
 from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
@@ -13,6 +13,7 @@ def cover_top(path,w,h,off=0):
     return im.crop((l,off*S,l+w*S,(off+h)*S)).convert('RGBA')
 EXTRA={
  'linkedin-1200x1200': dict(w=1200,h=1200,src='ig',band=118,fs=20,grow=1.0,box=(90,500,1110,1050),top=True,off=150),
+ 'facebook-instagram-square-1080x1080': dict(w=1080,h=1080,src='ig',band=106,fs=18,grow=0.9,box=(80,450,1000,945),top=True,off=135),
  'x-1600x900':         dict(w=1600,h=900,src='fb',band=110,fs=20,grow=1.3,box=(740,50,1550,760),top=False),
 }
 def build(fname,f):
